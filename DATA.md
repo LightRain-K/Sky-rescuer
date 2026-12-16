@@ -56,8 +56,29 @@ HF-зеркало. Holdout для воды: официальный val (разм
 - `data/essential_v3/` — переупакованный AFSE (test = наш holdout!).
 - `data/probe_external/`, `data/probe_flame/` — внешние проверки.
 
-## Веса
+## Веса моделей
 
-Финальные веса лежат в GitHub Release (не в git):
-`runs/mixed_v3_final/weights/best.pt` (~19 МБ). Для проверки достаточно
-весов + `data/dfire/test` + `data/afse_test_ours/`.
+### Огненная модель (пожары)
+- **Release:** `v1.0-mixed-v3`
+- **Файл:** `best.pt` (19 МБ)
+- **Метрики:** огонь P 0.715 / R 0.655 / mAP50 0.670; дым P 0.831 / R 0.772 / mAP50 0.797
+- **Holdout:** 28/29 @0.1, 29/29 @0.05
+
+### Водная модель (люди на воде)
+- **Release:** `v1.0-sea` *(создать)*
+- **Файл:** `sea_yolo11n_all.zip` (40 МБ, содержит все варианты)
+- **Метрики:** пловец P 0.840 / R 0.803 / mAP50 0.759
+- **По кадрам:** 97.4% (1253 из 1286)
+
+**Содержимое архива:**
+- `best.pt` / `best640.pt` / `best320.pt` — PyTorch веса для imgsz 960/640/320
+- `best_ncnn_model/` / `best640_ncnn_model/` / `best320_ncnn_model/` — NCNN для борта
+
+**Быстрый старт:**
+```python
+from ultralytics import YOLO
+model = YOLO("best.pt")  # или путь к NCNN-папке
+results = model.predict("video.mp4", imgsz=960, conf=0.25)
+```
+
+Скачать: https://github.com/LightRain-K/Sky-rescuer/releases
